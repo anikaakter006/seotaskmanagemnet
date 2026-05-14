@@ -1,0 +1,1038 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SEO TeamFlow</title>
+    <link rel="stylesheet" href="styles.css?v=20260514-3">
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar" aria-label="Todo overview">
+        <div class="brand-block">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M4 17 9 12l4 4 7-9"/>
+              <path d="M4 21h16"/>
+            </svg>
+          </div>
+          <div>
+            <h1>SEO TeamFlow</h1>
+            <p id="todayLabel"></p>
+          </div>
+        </div>
+
+        <section class="sidebar-work-chart" aria-label="Pending and completed work summary">
+          <div class="work-chart-header">
+            <span>Work Overview</span>
+            <strong id="sidebarTotalWork">0</strong>
+          </div>
+          <div class="mini-donut" aria-hidden="true">
+            <span id="sidebarDonutLabel">0%</span>
+          </div>
+          <div class="mini-work-row">
+            <div>
+              <span class="work-dot pending"></span>
+              <span>Pending Work</span>
+            </div>
+            <strong id="sidebarPendingWork">0</strong>
+          </div>
+          <div class="mini-work-bar" aria-hidden="true">
+            <span id="sidebarPendingBar"></span>
+          </div>
+          <div class="mini-work-row">
+            <div>
+              <span class="work-dot completed"></span>
+              <span>Complete Work</span>
+            </div>
+            <strong id="sidebarCompleteWork">0</strong>
+          </div>
+          <div class="mini-work-bar complete" aria-hidden="true">
+            <span id="sidebarCompleteBar"></span>
+          </div>
+        </section>
+
+        <section class="progress-panel legacy-sidebar-panel" aria-label="Selected day progress">
+          <div class="progress-copy">
+            <span>Selected day</span>
+            <strong id="progressText">0%</strong>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <span id="progressBar"></span>
+          </div>
+        </section>
+
+        <section class="status-board legacy-sidebar-panel" aria-label="Work tracking overview">
+          <div class="status-metric">
+            <span class="status-dot status-standard"></span>
+            <span>Standard</span>
+            <strong id="standardCount">0</strong>
+          </div>
+          <div class="status-metric">
+            <span class="status-dot status-medium"></span>
+            <span>Medium</span>
+            <strong id="mediumCount">0</strong>
+          </div>
+          <div class="status-metric">
+            <span class="status-dot status-complete"></span>
+            <span>Complete</span>
+            <strong id="completeCount">0</strong>
+          </div>
+        </section>
+
+        <nav class="view-tabs" aria-label="Task views">
+          <button class="menu-link screen-link active-menu" type="button" data-screen="homeScreen">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h7V4H4zM13 20h7V4h-7zM4 20h7v-5H4z"/></svg>
+            <span>Home</span>
+          </button>
+          <button class="menu-link screen-link" type="button" data-screen="tasksScreen">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11 12 14 22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            <span>Tasks</span>
+          </button>
+          <button class="menu-link screen-link" type="button" data-screen="projectsScreen">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h7l2 2h9v10H3z"/></svg>
+            <span>Projects</span>
+          </button>
+          <button class="menu-link screen-link" type="button" data-screen="teamsScreen">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>
+            <span>Teams</span>
+          </button>
+          <button class="menu-link screen-link" type="button" data-screen="chatsScreen">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg>
+            <span>Chats</span>
+          </button>
+          <button class="menu-link screen-link" type="button" data-screen="meetingScreen">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4M16 2v4M4 10h16M5 5h14v15H5z"/><path d="M9 15h6M12 12v6"/></svg>
+            <span>Meeting Booking</span>
+          </button>
+          <button class="menu-link screen-link" type="button" data-screen="channelsScreen">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></svg>
+            <span>Channels</span>
+          </button>
+          <button class="menu-link screen-link" type="button" data-screen="reportsScreen">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M8 17V9M12 17V7M16 17v-5M20 17V4"/></svg>
+            <span>Reports & KPI</span>
+          </button>
+          <button class="menu-link screen-link" type="button" data-screen="accountScreen">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21a8 8 0 1 0-16 0M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/></svg>
+            <span>Account</span>
+          </button>
+          <button class="menu-link screen-link" type="button" data-screen="faqScreen">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.1 9a3 3 0 1 1 5.8 1c-.8 1.4-2.9 1.7-2.9 3M12 17h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
+            <span>FAQs</span>
+          </button>
+          <button class="menu-link screen-link" type="button" data-screen="legalScreen">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h8M8 9h2"/></svg>
+            <span>Legal</span>
+          </button>
+          <a class="menu-link" href="#taskForm">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            <span>New Work</span>
+          </a>
+          <button class="tab-button active" type="button" data-view="daily" aria-pressed="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v3M16 2v3M4 9h16M6 5h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/></svg>
+            <span>Daily</span>
+            <em id="dailyCount">0</em>
+          </button>
+          <button class="tab-button" type="button" data-view="weekly" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM8 3v4M16 3v4M4 10h16"/></svg>
+            <span>Weekly</span>
+            <em id="weeklyCount">0</em>
+          </button>
+          <button class="tab-button" type="button" data-view="monthly" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v15H4zM8 3v4M16 3v4M4 10h16M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/></svg>
+            <span>Monthly</span>
+            <em id="monthlyCount">0</em>
+          </button>
+          <button class="tab-button" type="button" data-view="upcoming" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v6l4 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
+            <span>Upcoming</span>
+            <em id="upcomingCount">0</em>
+          </button>
+          <button class="tab-button" type="button" data-view="done" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+            <span>Done</span>
+            <em id="doneCount">0</em>
+          </button>
+        </nav>
+
+        <div class="backup-actions">
+          <button class="icon-button" id="exportButton" type="button" title="Export backup" aria-label="Export backup">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 19h14"/></svg>
+          </button>
+          <label class="icon-button" title="Import backup" aria-label="Import backup">
+            <input id="importInput" type="file" accept="application/json">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V9m0 0 4 4m-4-4-4 4M5 5h14"/></svg>
+          </label>
+          <button class="icon-button" id="clearDoneButton" type="button" title="Clear completed tasks" aria-label="Clear completed tasks">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m-1 5v6M9 11v6M6 6l1 14h10l1-14"/></svg>
+          </button>
+        </div>
+      </aside>
+
+      <section class="workspace" aria-label="SEO task manager">
+        <header class="app-topbar" aria-label="Application toolbar">
+          <div class="topbar-left">
+            <button class="hamburger-button" type="button" aria-label="Menu">
+              <span></span>
+              <span></span>
+              <span></span>
+            </button>
+            <strong>SEO TeamFlow</strong>
+          </div>
+          <div class="topbar-actions" aria-label="Quick actions">
+            <button type="button" aria-label="Calendar">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4M16 2v4M4 10h16M5 5h14v15H5z"/></svg>
+            </button>
+            <button type="button" aria-label="Team">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM22 21v-2a4 4 0 0 0-3-3.9"/></svg>
+            </button>
+            <button type="button" aria-label="Notifications">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+            </button>
+            <button class="profile-status" type="button" aria-label="Account status">
+              <span>A</span>
+              <strong><i aria-hidden="true"></i>Online</strong>
+            </button>
+          </div>
+        </header>
+
+        <section class="app-screen active-screen" id="homeScreen">
+        <header class="report-header" id="dashboard">
+          <div class="topbar">
+            <div>
+              <strong>Performance Report</strong>
+              <span>SEO task planning, progress, KPI, and team follow-up.</span>
+            </div>
+            <div class="member-stack" aria-label="Team members">
+              <span>A</span>
+              <span>S</span>
+              <span>T</span>
+              <button type="button" aria-label="Team settings">+</button>
+            </div>
+          </div>
+
+          <div class="workspace-switcher" aria-label="Workspace filters">
+            <button class="switch-pill active" type="button">
+              <span></span>
+              My Projects
+            </button>
+            <button class="switch-pill" type="button">
+              <span></span>
+              Marketing
+            </button>
+            <button class="switch-pill" type="button">
+              <span></span>
+              Service Team
+            </button>
+            <a href="#taskForm">+ Add Project</a>
+          </div>
+
+          <div class="board-nav">
+            <nav aria-label="Dashboard sections">
+              <a class="active" href="#dashboard">Overview</a>
+              <a href="#categoryChart">SEO Work</a>
+              <a href="#assigneeChart">Team</a>
+              <a href="#overdueChart">Overdue</a>
+              <a href="#taskForm">Tasks</a>
+              <a href="#reportOutput">Reports</a>
+            </nav>
+            <label class="board-search">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.3-4.3M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Z"/></svg>
+              <input id="taskSearch" type="search" placeholder="Search">
+            </label>
+          </div>
+
+          <div class="hero-copy">
+            <div>
+              <p class="eyebrow">Welcome to SEO TeamFlow</p>
+              <h2>Focused Work, Clear Goals, Better Success</h2>
+              <p class="hero-description">Plan daily SEO work, assign tasks to Sojib and Touhid, monitor deadlines, and generate KPI-ready reports from one simple dashboard.</p>
+              <div class="hero-actions" aria-label="Primary actions">
+                <a class="hero-button primary" href="#taskForm">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                  Add SEO Task
+                </a>
+                <a class="hero-button" href="#reportOutput">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M8 17V9M12 17V7M16 17v-5M20 17V4"/></svg>
+                  View Reports
+                </a>
+              </div>
+            </div>
+            <div class="hero-feature-grid" aria-label="SEO workflow highlights">
+              <article>
+                <span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12 11 14 15 10M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
+                </span>
+                <strong>Daily Control</strong>
+                <small>Track daily, weekly, and monthly SEO work.</small>
+              </article>
+              <article>
+                <span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM22 21v-2a4 4 0 0 0-3-3.9"/></svg>
+                </span>
+                <strong>Team Assign</strong>
+                <small>Give work to Me, Sojib, Touhid, or Team.</small>
+              </article>
+              <article>
+                <span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M8 17V9M12 17V7M16 17v-5M20 17V4"/></svg>
+                </span>
+                <strong>KPI Reports</strong>
+                <small>Review progress and overdue work quickly.</small>
+              </article>
+            </div>
+          </div>
+
+          <div class="board-tabs" aria-label="Task views">
+            <button class="report-tab tab-button active" type="button" data-view="daily" aria-pressed="true">Daily</button>
+            <button class="report-tab tab-button" type="button" data-view="weekly" aria-pressed="false">Weekly</button>
+            <button class="report-tab tab-button" type="button" data-view="monthly" aria-pressed="false">Monthly</button>
+            <button class="report-tab tab-button" type="button" data-view="upcoming" aria-pressed="false">Upcoming</button>
+            <button class="report-tab tab-button" type="button" data-view="done" aria-pressed="false">Done</button>
+          </div>
+        </header>
+
+        <section class="performance-metrics" aria-label="SEO performance summary">
+          <article class="metric-card">
+            <div>
+              <strong id="metricTotalTasks">0</strong>
+              <span>Total tasks</span>
+            </div>
+            <em class="metric-trend positive">+ SEO</em>
+          </article>
+          <article class="metric-card">
+            <div>
+              <strong id="metricCompletedTasks">0</strong>
+              <span>Completed tasks</span>
+            </div>
+            <em class="metric-trend negative">Due</em>
+          </article>
+          <article class="metric-card">
+            <div>
+              <strong id="metricActiveProjects">0</strong>
+              <span>Active projects</span>
+            </div>
+            <em class="metric-trend neutral">Live</em>
+          </article>
+          <article class="metric-card">
+            <div>
+              <strong id="metricAvgKpi">0%</strong>
+              <span>Team KPI</span>
+            </div>
+            <em class="metric-trend positive">Track</em>
+          </article>
+        </section>
+
+        <section class="project-overview" aria-label="Project dashboard overview">
+          <article class="project-focus">
+            <span>Current Focus</span>
+            <strong id="focusProject">No project selected</strong>
+            <p id="focusWork">Create your first SEO work item below.</p>
+            <a id="focusLink" href="#" target="_blank" rel="noopener">Work link will appear here</a>
+          </article>
+          <article class="calendar-card">
+            <span>Calendar</span>
+            <input id="datePicker" type="date" aria-label="Selected day">
+            <p id="calendarRange">Pick a date to review daily, weekly, or monthly work.</p>
+          </article>
+          <article class="timeline-card">
+            <span>Timeline</span>
+            <div class="timeline-row">
+              <small>Start</small>
+              <strong id="focusStart">-</strong>
+            </div>
+            <div class="timeline-row">
+              <small>End</small>
+              <strong id="focusEnd">-</strong>
+            </div>
+          </article>
+        </section>
+
+        <section class="report-dashboard" aria-label="SEO report dashboard">
+          <aside class="report-sidebar" aria-label="Report filters">
+            <h3>Timelines</h3>
+            <p><span class="legend-dot green"></span>SEO Projects Timeline</p>
+            <p><span class="legend-dot gold"></span>SEO Tasks Timeline</p>
+            <h3>Reports</h3>
+            <p><span class="legend-square green"></span>Open SEO Project</p>
+            <p><span class="legend-square gold"></span>Open Tasks</p>
+            <p><span class="legend-square red"></span>Overdue Tasks</p>
+            <h3>Report Shortcuts</h3>
+            <p><span class="legend-triangle red"></span>Completed Tasks</p>
+            <p><span class="legend-triangle gold"></span>On Hold Tasks</p>
+            <p><span class="legend-triangle green"></span>Active Tasks</p>
+          </aside>
+
+          <section class="chart-panel status-chart" aria-label="Task status chart">
+            <h3>Task Status</h3>
+            <div class="donut-chart" id="statusDonut" aria-hidden="true"></div>
+            <div class="chart-legend">
+              <span><i class="green"></i>Complete</span>
+              <span><i class="gold"></i>Medium</span>
+              <span><i class="red"></i>Standard</span>
+            </div>
+          </section>
+
+          <section class="chart-panel allocation-chart" aria-label="Tasks by SEO work type">
+            <h3>No. of Tasks and Progress by SEO Work Type</h3>
+            <div class="vertical-chart" id="categoryChart"></div>
+          </section>
+
+          <section class="chart-panel helper-panel">
+            <p>This dashboard is based on your saved SEO task data. Assign work, update completion percent, and the report cards will update automatically.</p>
+          </section>
+
+          <section class="chart-panel summary-chart" aria-label="Task summary by assignee">
+            <h3>Task Summary by Team Member</h3>
+            <div class="horizontal-chart" id="assigneeChart"></div>
+          </section>
+
+          <section class="chart-panel overdue-chart" aria-label="Overdue tasks by owner">
+            <h3>Overdue Tasks by Project Owner</h3>
+            <div class="stacked-chart" id="overdueChart"></div>
+          </section>
+        </section>
+
+        <section class="team-dashboard" aria-label="Team progress dashboard">
+          <article class="team-card">
+            <span>Team Lead</span>
+            <strong id="meProgress">0%</strong>
+            <p id="meSummary">0 assigned</p>
+          </article>
+          <article class="team-card">
+            <span>Sojib</span>
+            <strong id="sojibProgress">0%</strong>
+            <p id="sojibSummary">0 assigned</p>
+          </article>
+          <article class="team-card">
+            <span>Touhid</span>
+            <strong id="touhidProgress">0%</strong>
+            <p id="touhidSummary">0 assigned</p>
+          </article>
+          <article class="team-card">
+            <span>Whole Team</span>
+            <strong id="teamProgress">0%</strong>
+            <p id="teamSummary">0 assigned</p>
+          </article>
+        </section>
+
+        <section class="kanban-shell" id="kanbanBoard" aria-label="SEO work board">
+          <div class="board-tools">
+            <div>
+              <button type="button" aria-label="Refresh board">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8.1 8.1 0 0 0-15.5-2M4 4v5h5M4 13a8.1 8.1 0 0 0 15.5 2M20 20v-5h-5"/></svg>
+              </button>
+              <button type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M7 12h10M10 19h4"/></svg>
+                Open
+              </button>
+              <button type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4M16 2v4M4 10h16M5 5h14v15H5z"/></svg>
+                Due Date
+              </button>
+              <button type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
+                Created on
+              </button>
+            </div>
+          </div>
+          <div class="kanban-board">
+            <section class="kanban-column">
+              <header>
+                <h3>Daily Work</h3>
+                <span id="kanbanDailyCount">0</span>
+              </header>
+              <div class="kanban-list" id="dailyColumn"></div>
+            </section>
+            <section class="kanban-column">
+              <header>
+                <h3>Weekly Work</h3>
+                <span id="kanbanWeeklyCount">0</span>
+              </header>
+              <div class="kanban-list" id="weeklyColumn"></div>
+            </section>
+            <section class="kanban-column">
+              <header>
+                <h3>Monthly Work</h3>
+                <span id="kanbanMonthlyCount">0</span>
+              </header>
+              <div class="kanban-list" id="monthlyColumn"></div>
+            </section>
+          </div>
+        </section>
+
+        <h2 class="board-title" id="viewTitle">Assign, monitor, and complete SEO work with clear ownership.</h2>
+
+        <form class="task-form" id="taskForm">
+          <input id="projectName" type="text" autocomplete="off" placeholder="Project name" aria-label="Project name">
+          <input id="taskTitle" type="text" autocomplete="off" placeholder="Add SEO task" aria-label="Work name" required>
+          <input id="workLink" type="url" autocomplete="off" placeholder="Work link" aria-label="Work link">
+          <input id="startDate" type="date" aria-label="Starting date">
+          <input id="endDate" type="date" aria-label="Ending date">
+          <select id="taskAssignee" aria-label="Assignee">
+            <option value="Me">For me</option>
+            <option value="Sojib">Sojib</option>
+            <option value="Touhid">Touhid</option>
+            <option value="Team">Team</option>
+          </select>
+          <select id="taskCategory" aria-label="SEO task type">
+            <option value="Backlink">Backlink</option>
+            <option value="On-page SEO">On-page SEO</option>
+            <option value="Technical SEO">Technical SEO</option>
+            <option value="Content Create">Content Create</option>
+            <option value="Keyword Research">Keyword Research</option>
+            <option value="Content Optimization">Content Optimization</option>
+            <option value="Internal Linking">Internal Linking</option>
+            <option value="Competitor Analysis">Competitor Analysis</option>
+            <option value="SEO Audit">SEO Audit</option>
+            <option value="GSC Monitoring">GSC Monitoring</option>
+            <option value="GA4 Reporting">GA4 Reporting</option>
+            <option value="Schema Markup">Schema Markup</option>
+            <option value="Page Speed">Page Speed</option>
+            <option value="Indexing Issue">Indexing Issue</option>
+            <option value="Local SEO">Local SEO</option>
+            <option value="SERP Tracking">SERP Tracking</option>
+            <option value="Outreach">Outreach</option>
+          </select>
+          <select id="taskCadence" aria-label="Task schedule">
+            <option value="daily">Daily</option>
+            <option value="weekly">Weekly</option>
+            <option value="monthly">Monthly</option>
+          </select>
+          <select id="taskStatus" aria-label="Work tracking status">
+            <option value="standard">Standard</option>
+            <option value="medium">Medium</option>
+            <option value="complete">Complete</option>
+          </select>
+          <select id="taskPriority" aria-label="Priority">
+            <option value="normal">Normal</option>
+            <option value="high">High</option>
+            <option value="urgent">Urgent</option>
+            <option value="low">Low</option>
+          </select>
+          <select id="taskNotify" aria-label="Notification channel">
+            <option value="all">Notify all</option>
+            <option value="email">Email</option>
+            <option value="whatsapp">WhatsApp</option>
+            <option value="chat">Google Chat</option>
+          </select>
+          <select id="taskRecurring" aria-label="Recurring task">
+            <option value="none">No repeat</option>
+            <option value="daily">Repeat daily</option>
+            <option value="weekly">Repeat weekly</option>
+            <option value="monthly">Repeat monthly</option>
+          </select>
+          <select id="taskHandover" aria-label="Handover task">
+            <option value="">No handover</option>
+            <option value="Me">Handover to me</option>
+            <option value="Sojib">Handover to Sojib</option>
+            <option value="Touhid">Handover to Touhid</option>
+            <option value="Team">Handover to Team</option>
+          </select>
+          <input id="taskProgress" type="number" min="0" max="100" step="5" value="0" aria-label="Initial completion percentage">
+          <button class="primary-button" type="submit">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            <span>Add</span>
+          </button>
+        </form>
+
+        <div class="task-list" id="taskList" aria-live="polite"></div>
+        </section>
+
+        <section class="app-screen screen-grid" id="tasksScreen" aria-label="Tasks screen">
+          <article class="screen-card wide-card">
+            <h2>Tasks Screen</h2>
+            <p>Create task, assign team member, set SEO work type, priority, deadline, and mark the task done when work is complete.</p>
+            <div class="task-view-cards" aria-label="Task screen views">
+              <button class="task-view-card active" type="button" data-task-filter="add">
+                <span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                </span>
+                <strong>Add Task</strong>
+                <small id="addTaskViewCount">0 total tasks</small>
+              </button>
+              <button class="task-view-card" type="button" data-task-filter="complete">
+                <span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+                </span>
+                <strong>Complete Task View</strong>
+                <small id="completeTaskViewCount">0 completed</small>
+              </button>
+              <button class="task-view-card" type="button" data-task-filter="pending">
+                <span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v6l4 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
+                </span>
+                <strong>Pending Task View</strong>
+                <small id="pendingTaskViewCount">0 pending</small>
+              </button>
+            </div>
+            <form class="screen-task-form" id="screenTaskForm">
+              <label>
+                <span>Task</span>
+                <input id="screenTaskTitle" type="text" placeholder="Add SEO task" required>
+              </label>
+              <label>
+                <span>Team Member</span>
+                <select id="screenTaskAssignee" required>
+                  <option value="Me">For me</option>
+                  <option value="Sojib">Sojib</option>
+                  <option value="Touhid">Touhid</option>
+                  <option value="Team">Team</option>
+                </select>
+              </label>
+              <label>
+                <span>Project</span>
+                <input id="screenTaskProject" type="text" placeholder="Project name">
+              </label>
+              <label>
+                <span>Work Type</span>
+                <select id="screenTaskCategory" required>
+                  <option value="Backlink">Backlink</option>
+                  <option value="On-page SEO">On-page SEO</option>
+                  <option value="Technical SEO">Technical SEO</option>
+                  <option value="Content Create">Content Create</option>
+                  <option value="Keyword Research">Keyword Research</option>
+                  <option value="Content Optimization">Content Optimization</option>
+                  <option value="Internal Linking">Internal Linking</option>
+                  <option value="Competitor Analysis">Competitor Analysis</option>
+                  <option value="SEO Audit">SEO Audit</option>
+                  <option value="GSC Monitoring">GSC Monitoring</option>
+                  <option value="GA4 Reporting">GA4 Reporting</option>
+                  <option value="Schema Markup">Schema Markup</option>
+                  <option value="Page Speed">Page Speed</option>
+                  <option value="Indexing Issue">Indexing Issue</option>
+                  <option value="Local SEO">Local SEO</option>
+                  <option value="SERP Tracking">SERP Tracking</option>
+                  <option value="Outreach">Outreach</option>
+                </select>
+              </label>
+              <label>
+                <span>Schedule</span>
+                <select id="screenTaskCadence">
+                  <option value="daily">Daily</option>
+                  <option value="weekly">Weekly</option>
+                  <option value="monthly">Monthly</option>
+                </select>
+              </label>
+              <label>
+                <span>Status</span>
+                <select id="screenTaskStatus">
+                  <option value="standard">Standard</option>
+                  <option value="medium">Medium</option>
+                  <option value="complete">Complete</option>
+                </select>
+              </label>
+              <label>
+                <span>Priority</span>
+                <select id="screenTaskPriority">
+                  <option value="normal">Normal</option>
+                  <option value="high">High</option>
+                  <option value="urgent">Urgent</option>
+                  <option value="low">Low</option>
+                </select>
+              </label>
+              <label>
+                <span>Notify</span>
+                <select id="screenTaskNotify">
+                  <option value="all">Notify all</option>
+                  <option value="email">Email</option>
+                  <option value="whatsapp">WhatsApp</option>
+                  <option value="chat">Google Chat</option>
+                </select>
+              </label>
+              <label>
+                <span>Progress</span>
+                <input id="screenTaskProgress" type="number" min="0" max="100" step="5" value="0" aria-label="Initial completion percentage">
+              </label>
+              <label>
+                <span>Deadline</span>
+                <input id="screenTaskDeadline" type="date" required>
+              </label>
+              <label>
+                <span>Work Link</span>
+                <input id="screenTaskLink" type="url" placeholder="https://...">
+              </label>
+              <label class="screen-done-toggle">
+                <input id="screenTaskDone" type="checkbox">
+                <span>Mark task as done</span>
+              </label>
+              <button class="primary-button" type="submit">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                Add
+              </button>
+            </form>
+            <div class="mail-rule-card">
+              <strong>Email automation</strong>
+              <p>Task assignment mail goes to Sojib or Touhid with task name, priority, and deadline. Completion mail goes to team lead: aakterats@gmail.com.</p>
+            </div>
+            <div class="feature-list" id="taskInfoList"></div>
+          </article>
+        </section>
+
+        <section class="app-screen screen-grid" id="projectsScreen" aria-label="Projects screen">
+          <article class="screen-card wide-card">
+            <h2>Projects Screen</h2>
+            <p>Add SEO projects, share project updates with team members, and keep project status visible.</p>
+            <div class="project-view-cards" aria-label="Project screen views">
+              <button class="project-view-card active" type="button" data-project-filter="add">
+                <span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                </span>
+                <strong>Add New Project</strong>
+                <small id="addProjectViewCount">0 total projects</small>
+              </button>
+              <button class="project-view-card" type="button" data-project-filter="pending">
+                <span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v6l4 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
+                </span>
+                <strong>Pending Project</strong>
+                <small id="pendingProjectViewCount">0 pending</small>
+              </button>
+              <button class="project-view-card" type="button" data-project-filter="complete">
+                <span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+                </span>
+                <strong>Complete Project</strong>
+                <small id="completeProjectViewCount">0 complete</small>
+              </button>
+            </div>
+            <form class="project-form" id="projectForm">
+              <label>
+                <span>Project Name</span>
+                <input id="projectFormName" type="text" placeholder="Project name" required>
+              </label>
+              <label>
+                <span>Project Link</span>
+                <input id="projectFormLink" type="url" placeholder="https://...">
+              </label>
+              <label>
+                <span>Status</span>
+                <select id="projectFormStatus">
+                  <option value="pending">Pending</option>
+                  <option value="complete">Complete</option>
+                </select>
+              </label>
+              <label>
+                <span>Team Member</span>
+                <select id="projectFormMember">
+                  <option value="Me">Me</option>
+                  <option value="Sojib">Sojib</option>
+                  <option value="Touhid">Touhid</option>
+                  <option value="Team">Team</option>
+                </select>
+              </label>
+              <label>
+                <span>Send Via</span>
+                <select id="projectFormNotify">
+                  <option value="email">Email</option>
+                  <option value="whatsapp">WhatsApp SMS</option>
+                  <option value="chat">Google Chat SMS</option>
+                  <option value="all">All</option>
+                </select>
+              </label>
+              <details class="project-extra-options">
+                <summary>Report, problem, plan and files</summary>
+                <div class="project-extra-grid">
+                  <label>
+                    <span>Project Report</span>
+                    <textarea id="projectFormReport" placeholder="Report summary"></textarea>
+                    <input id="projectFormReportLink" type="url" placeholder="Report / Google Sheet link">
+                    <input id="projectFormReportFile" type="file" accept=".pdf,.xls,.xlsx,.csv,application/pdf,text/csv,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+                  </label>
+                  <label>
+                    <span>Project Problem</span>
+                    <textarea id="projectFormProblem" placeholder="Current problem"></textarea>
+                    <input id="projectFormProblemLink" type="url" placeholder="Problem file / sheet link">
+                    <input id="projectFormProblemFile" type="file" accept=".pdf,.xls,.xlsx,.csv,application/pdf,text/csv,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+                  </label>
+                  <label>
+                    <span>Project Plan</span>
+                    <textarea id="projectFormPlan" placeholder="Next plan"></textarea>
+                    <input id="projectFormPlanLink" type="url" placeholder="Plan / Google Sheet link">
+                    <input id="projectFormPlanFile" type="file" accept=".pdf,.xls,.xlsx,.csv,application/pdf,text/csv,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+                  </label>
+                </div>
+              </details>
+              <button class="primary-button" type="submit">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                Add Project
+              </button>
+            </form>
+            <div class="feature-list" id="projectInfoList"></div>
+          </article>
+        </section>
+
+        <section class="app-screen screen-grid" id="teamsScreen" aria-label="Teams screen">
+          <article class="screen-card wide-card">
+            <h2>Teams Screen</h2>
+            <p>Team status, pending work, KPI health, and warning reminders.</p>
+            <form class="team-member-form" id="teamMemberForm">
+              <label>
+                <span>Name</span>
+                <input id="teamMemberName" type="text" placeholder="Member name" required>
+              </label>
+              <label>
+                <span>Email</span>
+                <input id="teamMemberEmail" type="email" placeholder="name@example.com" required>
+              </label>
+              <label>
+                <span>Department</span>
+                <input id="teamMemberDepartment" type="text" placeholder="SEO Department" required>
+              </label>
+              <label>
+                <span>Project Role</span>
+                <input id="teamMemberRole" type="text" placeholder="Technical SEO, Content, Backlink" required>
+              </label>
+              <button class="primary-button" type="submit">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                Add Member
+              </button>
+            </form>
+            <div class="team-kpi-grid" id="teamKpiGrid"></div>
+            <section class="team-member-workspace" aria-label="Team member details">
+              <div class="team-member-list" id="teamMemberList"></div>
+              <article class="team-member-detail" id="teamMemberDetail">
+                <div class="team-detail-toolbar">
+                  <div>
+                    <h3 id="selectedMemberName">Select a team member</h3>
+                    <p id="selectedMemberRole">Member details will appear here.</p>
+                  </div>
+                  <div class="team-date-tools">
+                    <select id="teamKpiPeriod">
+                      <option value="weekly">Weekly KPI</option>
+                      <option value="monthly">Monthly KPI</option>
+                    </select>
+                    <input id="teamKpiDate" type="date">
+                  </div>
+                </div>
+                <div class="team-detail-stats">
+                  <div><span>Assigned</span><strong id="memberAssignedCount">0</strong></div>
+                  <div><span>Complete</span><strong id="memberCompleteCount">0</strong></div>
+                  <div><span>Pending</span><strong id="memberPendingCount">0</strong></div>
+                  <div><span>KPI</span><strong id="memberKpiScore">0%</strong></div>
+                </div>
+                <p class="kpi-rating" id="memberKpiRating">Select date and member to review KPI.</p>
+                <section class="team-report-analysis">
+                  <h3>Member Report Submit & KPI Analysis</h3>
+                  <p>Team members can submit a report link or file. The analysis gives a mark out of 100 and adds it to the selected member KPI.</p>
+                  <div class="analysis-grid">
+                    <input id="teamReportLink" type="url" placeholder="Google Sheet / report link">
+                    <input id="teamReportFile" type="file" accept=".pdf,.ppt,.pptx,.xls,.xlsx,.csv,application/pdf,text/csv,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation">
+                    <textarea id="teamReportNotes" placeholder="Paste report summary for analysis"></textarea>
+                    <button id="analyzeReportButton" type="button">Submit & Analyze</button>
+                  </div>
+                  <div class="analysis-output" id="teamAnalysisOutput">Analysis result will appear here.</div>
+                </section>
+              </article>
+            </section>
+          </article>
+          <article class="screen-card">
+            <h3>Teams Pending Screen</h3>
+            <p id="pendingSummary">Pending work will appear after tasks are added.</p>
+          </article>
+        </section>
+
+        <section class="app-screen screen-grid" id="chatsScreen" aria-label="Chats screen">
+          <article class="screen-card wide-card">
+            <h2>Chats Screen</h2>
+            <p>Quick communication hub for task updates.</p>
+            <form class="chat-form" id="chatForm">
+              <label>
+                <span>Member</span>
+                <select id="chatMember"></select>
+              </label>
+              <label>
+                <span>Channel</span>
+                <select id="chatChannel">
+                  <option value="google">Google Chat</option>
+                  <option value="whatsapp">WhatsApp</option>
+                  <option value="telegram">Telegram</option>
+                </select>
+              </label>
+              <label class="wide-field">
+                <span>Message</span>
+                <textarea id="chatMessage" placeholder="Write your message..." required></textarea>
+              </label>
+              <button class="primary-button" type="submit">Send Message</button>
+            </form>
+            <div class="chat-preview" id="chatResult">
+              <strong>Chatting Screen</strong>
+              <p>Select a member, choose Google Chat, WhatsApp, or Telegram, then send a direct message.</p>
+            </div>
+          </article>
+        </section>
+
+        <section class="app-screen screen-grid" id="meetingScreen" aria-label="Meeting booking screen">
+          <article class="screen-card wide-card">
+            <h2>Meeting Booking</h2>
+            <p>Create a Google Meet link, select members, add date and time, then track pending or done meetings.</p>
+            <form class="meeting-form" id="meetingForm">
+              <input id="meetingTitle" type="text" placeholder="Meeting title" required>
+              <select id="meetingMembers" multiple aria-label="Meeting members"></select>
+              <input id="meetingDate" type="date" required>
+              <input id="meetingTime" type="time" required>
+              <input id="meetingLink" type="url" placeholder="Google Meet link">
+              <select id="meetingStatus">
+                <option value="pending">Pending</option>
+                <option value="done">Done</option>
+              </select>
+              <button id="createMeetButton" type="button">Create Meet Link</button>
+              <button class="primary-button" type="submit">Schedule Meeting</button>
+            </form>
+            <div class="meeting-list" id="meetingList"></div>
+          </article>
+        </section>
+
+        <section class="app-screen screen-grid" id="channelsScreen" aria-label="Channels screen">
+          <article class="screen-card">
+            <h2>Channels Screen</h2>
+            <p>#daily-seo, #weekly-report, #technical-seo, #content, #backlink</p>
+          </article>
+          <article class="screen-card">
+            <h3>Create Channel Screen</h3>
+            <p>Create channels in Google Chat and connect webhook URLs through the local server config.</p>
+          </article>
+          <article class="screen-card">
+            <h3>Channel Screen</h3>
+            <p>Channel posts can receive task assignment and KPI warning messages.</p>
+          </article>
+        </section>
+
+        <section class="app-screen screen-grid" id="reportsScreen" aria-label="Reports and KPI screen">
+          <article class="screen-card wide-card">
+            <h2>Reports & KPI</h2>
+            <p>Generate daily, weekly, monthly reports and monthly KPI based on task completion.</p>
+            <div class="report-actions">
+              <button id="dailyReportButton" type="button">Generate Daily Report</button>
+              <button id="weeklyReportButton" type="button">Generate Weekly Report</button>
+              <button id="monthlyReportButton" type="button">Generate Monthly Report</button>
+              <button id="kpiWarningButton" type="button">Run KPI Warning Check</button>
+            </div>
+            <pre id="reportOutput">Reports will appear here.</pre>
+          </article>
+        </section>
+
+        <section class="app-screen screen-grid" id="accountScreen" aria-label="Account screen">
+          <article class="screen-card">
+            <h2>Account Screen</h2>
+            <p>Team Lead: aakterats@gmail.com</p>
+          </article>
+          <article class="screen-card">
+            <h3>Profile Screen</h3>
+            <p>Role: SEO Department Team Lead. Members: Sojib, Touhid.</p>
+          </article>
+          <article class="screen-card">
+            <h3>Dark Mode Ready</h3>
+            <label class="toggle-row"><input id="darkModeToggle" type="checkbox"> Enable dark mode</label>
+          </article>
+        </section>
+
+        <section class="app-screen screen-grid" id="faqScreen" aria-label="FAQs screen">
+          <article class="screen-card wide-card">
+            <h2>FAQs Screen</h2>
+            <p>Choose auto answer or manual answer for common SEO TeamFlow questions.</p>
+            <div class="faq-tool">
+              <select id="faqMode">
+                <option value="auto">Auto answer</option>
+                <option value="manual">Manual answer</option>
+              </select>
+              <input id="faqQuestion" type="text" placeholder="Ask about reports, KPI, reminders, handover...">
+              <button id="faqAnswerButton" type="button">Answer</button>
+            </div>
+            <p id="faqAnswer">FAQ answer will appear here.</p>
+          </article>
+        </section>
+
+        <section class="app-screen screen-grid" id="legalScreen" aria-label="Legal screen">
+          <article class="screen-card">
+            <h2>Terms & Conditions Screen</h2>
+            <p>Use SEO TeamFlow for internal task planning, team communication, and SEO project reporting.</p>
+          </article>
+          <article class="screen-card">
+            <h2>Privacy Policy Screen</h2>
+            <p>Task data is saved locally in your browser unless you export it or send notifications through configured services.</p>
+          </article>
+          <article class="screen-card">
+            <h3>Flutter Ready Concept</h3>
+            <p>The screen structure is organized like a cross-platform app flow and can be rebuilt in Flutter later.</p>
+          </article>
+        </section>
+      </section>
+    </main>
+
+    <template id="taskTemplate">
+      <article class="task-item">
+        <label class="task-check">
+          <input type="checkbox">
+          <span aria-hidden="true"></span>
+        </label>
+        <div class="task-main">
+          <input class="task-name" type="text" aria-label="Task name">
+          <div class="task-controls">
+            <select class="status-control" aria-label="Update work tracking status">
+              <option value="standard">Standard</option>
+              <option value="medium">Medium</option>
+              <option value="complete">Complete</option>
+            </select>
+            <label class="progress-control">
+              <span>Work</span>
+              <input class="progress-input" type="number" min="0" max="100" step="5" aria-label="Completion percentage">
+              <em>%</em>
+            </label>
+            <button class="mini-action email-task" type="button" title="Email assignment" aria-label="Email assignment">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>
+            </button>
+            <button class="mini-action whatsapp-task" type="button" title="Send WhatsApp message" aria-label="Send WhatsApp message">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19.5 6.5 16A8 8 0 1 1 9 18.3z"/><path d="M9 9c.5 3 3 5 6 6"/></svg>
+            </button>
+            <button class="mini-action chat-task" type="button" title="Post to Google Chat" aria-label="Post to Google Chat">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 13h5"/></svg>
+            </button>
+          </div>
+          <div class="task-progress" aria-hidden="true"><span></span></div>
+          <div class="task-meta">
+            <span class="priority-pill"></span>
+            <span class="project-pill"></span>
+            <span class="assignee-pill"></span>
+            <span class="category-pill"></span>
+            <span class="cadence-pill"></span>
+            <span class="status-pill"></span>
+            <span class="progress-pill"></span>
+            <span class="date-pill"></span>
+            <a class="work-link-pill" href="#" target="_blank" rel="noopener">Open link</a>
+            <span class="updated-pill"></span>
+          </div>
+        </div>
+        <button class="icon-button delete-task" type="button" title="Delete task" aria-label="Delete task">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m-1 5v6M9 11v6M6 6l1 14h10l1-14"/></svg>
+        </button>
+      </article>
+    </template>
+
+    <template id="kanbanTemplate">
+      <article class="kanban-card">
+        <div class="kanban-card-top">
+          <label>
+            <input type="checkbox">
+            <span></span>
+          </label>
+          <button type="button" aria-label="More options">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12h.01M18 12h.01M6 12h.01"/></svg>
+          </button>
+        </div>
+        <strong class="kanban-title"></strong>
+        <div class="kanban-tags">
+          <span class="kanban-priority"></span>
+          <span class="kanban-status"></span>
+        </div>
+        <div class="kanban-meta">
+          <span class="kanban-date"></span>
+          <span class="kanban-assignee"></span>
+        </div>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>

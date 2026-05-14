@@ -1,0 +1,8 @@
+{
+  "smtp_host": "smtp.gmail.com",
+  "smtp_port": 587,
+  "smtp_user": "aakterats@gmail.com",
+  "smtp_password": "YOUR_GMAIL_APP_PASSWORD",
+  "from_email": "aakterats@gmail.com",
+  "google_chat_webhook": "YOUR_GOOGLE_CHAT_WEBHOOK_URL"
+}
